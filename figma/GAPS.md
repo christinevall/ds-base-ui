@@ -264,3 +264,32 @@ when it is closed; git keeps the history.
   description margin and Fieldset legend. Screens 2–5 were built from the
   story code, not compared with screenshots; dark mode not checked. **Check**
   each story at 1280px next to its Figma screen.
+- ❓ **2026-10-24, there is no Link component.** The *Sign in and sign up*
+  prototype draws its text links ("Forgot password?", Terms, Privacy) by hand
+  in `src/patterns/sign-in/SignIn.module.css`, as `Patterns.module.css` does
+  for the sign-up form. **Question:** add a `Link` component (and a Figma
+  counterpart), or keep links as prototype-level CSS?
+- ❓ **2026-10-24, TextField has no slot for a button inside the field.** A
+  show-password toggle, standard on sign-in forms, cannot be added without
+  changing `TextField`. The prototype goes without one. **Question:** add an
+  end slot to `TextField`, or a separate `PasswordField`?
+- 🐞 **2026-10-24, the Getting started page logs a Base UI error per link.**
+  `src/getting-started/Home.tsx` renders `Button` with a non-`<button>` in
+  `render` but leaves `nativeButton` true, so Base UI warns that button
+  semantics are lost (about 25 console errors on load). **Closes when**
+  `Home.tsx` passes `nativeButton={false}` or renders a real link.
+- 👁 **2026-10-24, not checked: the sign-in prototype beyond the default
+  view.** The seven stories were run in Storybook at desktop width, light
+  mode. Not checked: a phone-width viewport, dark mode, keyboard-only use, and
+  a Figma version (there is none yet). **Check** each at 375px and in dark mode.
+  - **2026-11-28, update:** checked at 375px and in dark mode (Default,
+    SignUpErrors, WrongPassword). At 375px the card was a fixed 26rem and ran
+    off the screen; it now fills the width up to 26rem, and the stories use
+    the `padded` layout instead of `centered`, so the card sits at the top,
+    not in the middle of the canvas. Dark mode reads well. **Still not
+    checked:** keyboard-only use, a screen reader, and a Figma version.
+- ❓ **2026-11-28, the danger Alert's icon is faint in dark mode.** On the
+  sign-in prototype's *WrongPassword* story, the red warning triangle sits on
+  the red danger background and barely shows. Seen by eye on a screenshot,
+  not measured. **Check** the icon colour against the background for contrast;
+  if it fails, the fix is in `Alert`, not in the prototype.
